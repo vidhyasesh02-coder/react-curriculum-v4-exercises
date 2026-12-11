@@ -1,3 +1,5 @@
+import { useMemo } from 'react';
+
 import {
   useRenderCounter,
   RenderCounter,
@@ -13,6 +15,7 @@ function BookStats({ books }) {
   // even when the books array hasn't changed
   const calculateStats = () => {
     // eslint-disable-next-line react-hooks/purity
+    //console.log('calculateStats is running');
     const startTime = performance.now();
 
     // Add some artificial computational load to make timing more visible
@@ -89,7 +92,8 @@ function BookStats({ books }) {
     };
   };
 
-  const stats = calculateStats();
+  // = calculateStats();
+  const stats = useMemo(() => calculateStats(), [books]);
 
   return (
     <div className={styles.statsContainer}>
