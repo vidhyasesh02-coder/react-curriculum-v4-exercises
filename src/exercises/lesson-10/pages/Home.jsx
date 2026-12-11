@@ -16,13 +16,16 @@ export default function Home({ products }) {
         }}
       >
         {products.map((p) => (
-          <article
-            key={p.id}
+          <Link
+            to={`products/${p.id}`}
             style={{
+              textDecoration: 'none',
+              color: 'inherit',
               border: '1px solid #ddd',
               borderRadius: 10,
               padding: 10,
               background: '#fff',
+              display: 'block',
             }}
           >
             <img
@@ -41,7 +44,7 @@ export default function Home({ products }) {
             <p style={{ margin: 0 }}>
               <strong>${p.price.toFixed(2)}</strong>
             </p>
-          </article>
+          </Link>
         ))}
       </div>
     </section>
